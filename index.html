@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrepreneurship Exam Pack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;--card:#121a33;--text:#eef3ff;--muted:#b9c4e5;--accent:#7aa2ff;
+      --good:#36c275;--bad:#ff6b6b;--warn:#ffd166;--border:#2a3a72;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+    .container{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+    header{background:rgba(18,26,51,.92);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+    header h1{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+    header .sub{color:var(--muted);font-size:.95rem}
+    header .mini{color:var(--muted);font-size:.85rem;margin-top:8px}
+    h2{font-size:1.25rem;font-weight:700;margin:0 0 10px}
+    .card{background:rgba(18,26,51,.95);border:1px solid var(--border);border-radius:16px;padding:20px;margin:14px 0}
+
+    /* Tabs */
+    .tabs-wrap{position:sticky;top:0;z-index:100;background:var(--bg);padding:10px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+    .tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{flex-shrink:0;appearance:none;border:1px solid var(--border);border-radius:10px;background:#1a2544;color:var(--muted);padding:10px 14px;font:600 .85rem/1.2 'Inter',sans-serif;cursor:pointer;transition:all .15s;white-space:nowrap}
+    .tab-btn:hover{background:#243056;color:var(--text)}
+    .tab-btn.active{background:var(--accent);color:#081021;border-color:transparent}
+
+    .exam-panel{display:none}.exam-panel.active{display:block}
+
+    .question{padding:16px;margin:12px 0;background:rgba(24,35,69,.85);border:1px solid rgba(255,255,255,.07);border-radius:12px}
+    .qtitle{font-weight:700;margin-bottom:10px;font-size:.97rem;line-height:1.5}
+    label.option{display:block;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);cursor:pointer;font-size:.93rem;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+    label.option:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+    label.option:active{background:rgba(255,255,255,.08)}
+    input[type="radio"]{margin-right:8px;accent-color:var(--accent)}
+    select{margin-right:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#0f1730;color:var(--text);font:inherit;font-size:.93rem;min-width:80px}
+    textarea{width:100%;min-height:110px;resize:vertical;border-radius:10px;border:1px solid var(--border);background:#0f1730;color:var(--text);padding:12px;font:inherit;font-size:.93rem}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+    button.action{appearance:none;border:none;border-radius:10px;background:var(--accent);color:#081021;font:700 .9rem/1.2 'Inter',sans-serif;padding:12px 18px;cursor:pointer;transition:opacity .15s;-webkit-tap-highlight-color:transparent}
+    button.action:active{opacity:.8}
+    button.secondary{background:#1e2f56;color:var(--text);border:1px solid var(--border)}
+    .score{margin-top:12px;padding:14px;border-radius:10px;background:#0f1730;border:1px solid var(--border);font-weight:700;font-size:.95rem}
+    .feedback{margin-top:8px;font-size:.88rem;color:var(--muted)}
+    .correct{outline:2px solid rgba(54,194,117,.5);outline-offset:-1px}
+    .incorrect{outline:2px solid rgba(255,107,107,.4);outline-offset:-1px}
+    .answer-box{margin-top:10px;padding:14px;border-left:4px solid var(--warn);background:rgba(255,209,102,.07);border-radius:10px;display:none;font-size:.93rem;line-height:1.6}
+    .answer-box p{margin:10px 0}
+    .match-grid{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center}
+    .pill{display:inline-block;font-size:.78rem;font-weight:700;color:#081021;background:var(--warn);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+    .desc-box{padding:14px;border-radius:10px;background:#0f1730;border:1px solid var(--border);margin:10px 0 16px;font-size:.9rem;line-height:1.7}
+    .section-sep{border-top:1px solid rgba(255,255,255,.06);margin-top:24px;padding-top:10px}
+
+    @media(max-width:640px){
+      header h1{font-size:1.35rem}
+      .card{padding:14px;border-radius:14px}
+      .question{padding:14px;margin:10px 0}
+      .match-grid{grid-template-columns:1fr 100px}
+      .controls{gap:8px}
+      button.action{width:100%;text-align:center;padding:14px}
+      .tabs-wrap{margin:0 -16px;padding:8px 12px 4px}
+      .tab-btn{padding:9px 12px;font-size:.8rem}
+      h2{font-size:1.1rem}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Entrepreneurship Exam Pack</h1>
+    <div class="sub">Chapters 1 &ndash; 3 &bull; 7 Full Exams &bull; Auto-Scored + Writing Sections</div>
+    <div class="mini">4 mixed exams plus 3 chapter-focused deep dives. MCQ, True/False, and Matching are auto-graded. Short answer, case analysis, and essays include model answers you can reveal.</div>
+  </header>
+
+  <div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
+  <div id="exam-host"></div>
+</div>
+
+<script>
+const D={
+base:[["a","Informal or casual relationships that may expose a person to new information"],["b","Early evaluation tool used to judge whether a business idea is worth pursuing"],["c","A favorable set of circumstances creating a need for a new product, service, or business"],["d","Ability to notice opportunities without deliberate search"],["e","The process of pursuing opportunities without regard to resources currently controlled"],["f","One-page description of a proposed idea used to gather feedback"],["g","Whether a venture has enough key nonfinancial resources to launch"],["h","The appeal of the industry a proposed business plans to enter"],["i","Entrepreneurship practiced within an existing organization"],["j","Evidence that customers actually want the product or service"]],
+alt1:[["a","The tendency to continue after setbacks and failures"],["b","The limited time in which entry into a market is realistic"],["c","A focused customer group whose needs can support a venture"],["d","The process of coming up with a useful or novel idea"],["e","Assessing whether customers will find the concept exciting and sensible"],["f","Evaluating likely sales, costs, and outcomes using similar firms"],["g","Close relationships with frequent interaction"],["h","A business opportunity created by changes in laws or rules"],["i","The stage in creativity where the idea is tested and judged"],["j","The step in the entrepreneurial process that deals with managing and growing the firm"]],
+alt2:[["a","A specific group whose needs may be overlooked by larger firms"],["b","A founder's ability to turn an idea into a real, operating business"],["c","A one-page summary used to gather early feedback on an idea"],["d","The stage where ideas develop subconsciously after intense effort"],["e","A market change driven by aging, diversity, or health awareness"],["f","Whether a venture has the people, space, suppliers, and partners it needs"],["g","The method of generating many ideas without criticism"],["h","A preliminary test of whether a venture idea is worth pursuing"],["i","Casual contacts that often expose a person to new information"],["j","The ability to notice opportunities without actively looking for them"]],
+alt3:[["a","The part of feasibility analysis that studies startup cash needs"],["b","A product or service need created by a favorable set of circumstances"],["c","A way of identifying opportunities by noticing what customers lack"],["d","A style of firm that is proactive, innovative, and willing to act"],["e","A method for validating market interest after face-to-face learning"],["f","The stage where the \u201caha\u201d moment occurs in creativity"],["g","The use of entrepreneurship inside an existing organization"],["h","The part of feasibility analysis concerned with founders and nonfinancial resources"],["i","Close contacts that often share similar information"],["j","A template used for an initial feasibility judgment"]],
+ch1:[["a","The process of pursuing opportunities without regard to resources currently controlled"],["b","The ability to fashion a solid idea into a viable business"],["c","An entrepreneur\u2019s belief that the business will positively influence people\u2019s lives"],["d","The conceptualization of entrepreneurship at the firm level"],["e","The ability to persevere through setbacks and failures"]],
+ch2:[["a","A favorable set of circumstances creating a need for a new product or business"],["b","The ability to notice things without engaging in deliberate search"],["c","Casual acquaintances with infrequent interaction"],["d","The process of generating a novel or useful idea"],["e","Close relationships with frequent interaction"]],
+ch3:[["a","An assessment of the overall appeal of the product or service being proposed"],["b","A one-page description of a product idea distributed for feedback"],["c","The limited portion of an industry a firm plans to go after"],["d","An assessment of whether a venture has sufficient management expertise and resources"],["e","Steady growth, recurring revenue, and ability to forecast income and expenses"]]
+};
+
+const exams=[
+{
+id:"exam1",title:"Exam 1 \u2022 Master Final",subtitle:"Hard mixed exam across Chapters 1\u20133",descSet:"base",
+mcqs:[
+{n:1,q:"Which statement best captures the relationship between entrepreneurship and resources?",opts:{a:"Entrepreneurs wait until they control all needed resources before acting.",b:"Entrepreneurs pursue opportunities first and then assemble resources as needed.",c:"Entrepreneurs avoid opportunities that require outside help.",d:"Entrepreneurs succeed only when they inherit strong resource bases."},a:"b"},
+{n:2,q:"Which of the following best distinguishes an entrepreneurial firm from a conservative firm?",opts:{a:"Entrepreneurial firms avoid uncertainty, while conservative firms embrace it.",b:"Entrepreneurial firms are proactive and innovative, while conservative firms are more cautious and reactive.",c:"Entrepreneurial firms focus only on profits, while conservative firms focus only on customers.",d:"Entrepreneurial firms are always small, while conservative firms are always large."},a:"b"},
+{n:3,q:"A manager inside a large firm creates and launches a new service line using company funding and staff. This is best described as:",opts:{a:"feasibility analysis",b:"independent entrepreneurship",c:"intrapreneurship",d:"social networking"},a:"c"},
+{n:4,q:"Which of the following would be the best example of execution intelligence?",opts:{a:"liking the idea of owning a business",b:"generating a large number of creative thoughts",c:"turning a promising idea into a functioning venture",d:"taking high levels of personal risk"},a:"c"},
+{n:5,q:"Which statement about entrepreneurs and risk is most accurate?",opts:{a:"Entrepreneurs are usually reckless gamblers.",b:"Entrepreneurs avoid all uncertain situations.",c:"Entrepreneurs are typically moderate risk takers.",d:"Entrepreneurs succeed only because they enjoy danger."},a:"c"},
+{n:6,q:"Which of the following best shows the difference between an idea and an opportunity?",opts:{a:"An idea is always profitable; an opportunity is usually not.",b:"An idea is a thought; an opportunity reflects a real need with business potential.",c:"An idea requires customers; an opportunity does not.",d:"An idea is external; an opportunity is internal."},a:"b"},
+{n:7,q:"A student notices elderly people struggle with medication reminders and creates a subscription-based reminder service. This opportunity is best explained by:",opts:{a:"a political/regulatory change",b:"a social force",c:"a weak-tie relationship",d:"execution intelligence"},a:"b"},
+{n:8,q:"Which of the following best illustrates a gap in the marketplace?",opts:{a:"creating a cheaper version of the most common product for the mass market",b:"serving a small overlooked customer segment with needs mainstream firms ignore",c:"entering a declining industry with many powerful incumbents",d:"waiting until a trend is fully mature before entering"},a:"b"},
+{n:9,q:"Which statement about window of opportunity is most accurate?",opts:{a:"It means every new business idea remains attractive forever.",b:"It refers to the limited time in which a business can successfully enter a market.",c:"It refers only to legal permission to operate.",d:"It is the same as product/service desirability."},a:"b"},
+{n:10,q:"Which pair is matched correctly?",opts:{a:"Strong ties \u2014 casual acquaintances with infrequent interaction",b:"Weak ties \u2014 close family members with frequent contact",c:"Strong ties \u2014 close relationships with frequent interaction",d:"Weak ties \u2014 relationships that never provide useful ideas"},a:"c"},
+{n:11,q:"Why are weak ties often more useful than strong ties in opportunity recognition?",opts:{a:"They are always more loyal.",b:"They often expose entrepreneurs to different information and perspectives.",c:"They provide more funding than strong ties.",d:"They reduce the need for creativity."},a:"b"},
+{n:12,q:"Which sequence correctly orders the stages of the creative process?",opts:{a:"Illumination \u2192 Preparation \u2192 Evaluation \u2192 Incubation \u2192 Implementation",b:"Preparation \u2192 Incubation \u2192 Illumination \u2192 Evaluation \u2192 Implementation",c:"Preparation \u2192 Evaluation \u2192 Incubation \u2192 Implementation \u2192 Illumination",d:"Incubation \u2192 Preparation \u2192 Illumination \u2192 Implementation \u2192 Evaluation"},a:"b"},
+{n:13,q:"Which is the strongest example of product/service desirability rather than demand?",opts:{a:"Estimating how many customers will purchase in the first year",b:"Testing whether the concept makes sense and whether customers get excited about it",c:"Comparing sales of similar businesses",d:"Calculating total startup cash needed"},a:"b"},
+{n:14,q:"Which of the following would be the best use of a concept statement?",opts:{a:"to provide a one-page description of an idea and gather feedback before launch",b:"to estimate taxes for an established firm",c:"to replace all market research",d:"to finalize an investor exit strategy"},a:"a"},
+{n:15,q:"Which best reflects product/service demand assessment?",opts:{a:"determining whether the product fits the entrepreneur\u2019s personality",b:"speaking with potential customers, using online tools, and conducting research",c:"measuring only the founder\u2019s confidence in the idea",d:"examining the founder\u2019s passion for the business"},a:"b"}
+],
+tfs:[
+{n:16,q:"Entrepreneurship means pursuing opportunities even when all required resources are not yet controlled.",a:"true"},
+{n:17,q:"Intrapreneurship occurs only when an employee leaves a company to start a new firm.",a:"false"},
+{n:18,q:"Passion alone is enough to make a business feasible.",a:"false"},
+{n:19,q:"A real opportunity must involve more than just a creative thought.",a:"true"},
+{n:20,q:"Economic forces can shape entrepreneurial opportunity by affecting consumer buying power.",a:"true"},
+{n:21,q:"Weak ties are usually less useful than strong ties for generating new business ideas.",a:"false"},
+{n:22,q:"Feasibility analysis should be conducted before major resources are committed.",a:"true"},
+{n:23,q:"Product/service feasibility includes desirability and demand.",a:"true"},
+{n:24,q:"A concept statement is normally a long, detailed legal document.",a:"false"},
+{n:25,q:"A promising venture often has some potential for recurring revenue.",a:"true"}
+],
+matching:[{n:26,term:"Entrepreneurship",a:"e"},{n:27,term:"Intrapreneurship",a:"i"},{n:28,term:"Opportunity",a:"c"},{n:29,term:"Entrepreneurial alertness",a:"d"},{n:30,term:"Weak ties",a:"a"}],
+shorts:[
+["31. Explain why \u201call good ideas are opportunities\u201d is false.","A good idea is only a thought or notion. An opportunity is a favorable set of circumstances that creates a real need and business potential. Many ideas fail because there is no real demand, poor timing, or weak feasibility."],
+["32. Explain the difference between product/customer focus and execution intelligence.","Product/customer focus means caring deeply about the product and customer needs. Execution intelligence means being able to turn an idea into an actual working business."],
+["33. Why can weak ties be more valuable than strong ties for discovering opportunities?","Weak ties often connect people to different circles and new information. Strong ties often know the same things the entrepreneur already knows."],
+["34. What is a concept statement, and why is it useful before launch?","A concept statement is a one-page description of a proposed product or service idea. It helps gather feedback early, judge viability, and improve the idea before launching."]
+],
+cases:[["35. Case","Rami wants to create a meal-subscription service for university students. He has not talked to students, has no kitchen partner, and has no estimate of startup costs."],["36. Case","Dina works at a cosmetics company, identifies an underserved sensitive-skin segment, and tests the idea with customer interviews before rollout."]],
+caseAnswers:[["35. Model answer","The weaknesses are product/service demand assessment, organizational feasibility/resource sufficiency, and financial feasibility."],["36. Model answer","This shows intrapreneurship, a gap in the marketplace, product/service demand assessment, and feasibility-oriented testing."]],
+essays:[["37. Essay","Explain how Chapters 1, 2, and 3 connect logically in entrepreneurship."],["38. Essay","Why is it dangerous to confuse a good idea with a real opportunity?"]],
+essayAnswers:[["37. Essay guide","Chapter 1 explains what entrepreneurship is and why people pursue it. Chapter 2 explains how opportunities are recognized. Chapter 3 explains how those opportunities are tested for viability."],["38. Essay guide","A good idea may fail if there is no real demand, bad timing, missing resources, or poor financial attractiveness."]]
+},
+{
+id:"exam2",title:"Exam 2 \u2022 Concepts Under Pressure",subtitle:"Definition-heavy with tricky distinctions",descSet:"alt1",
+mcqs:[
+{n:1,q:"Which choice best captures intrapreneurship?",opts:{a:"Launching a venture after quitting a corporation",b:"Acting entrepreneurially within an existing company",c:"Investing in small startups as a corporation",d:"Buying a franchise from a large firm"},a:"b"},
+{n:2,q:"Which characteristic is most clearly shown by an entrepreneur who keeps revising a product after two failed launches?",opts:{a:"tenacity despite failure",b:"political awareness",c:"resource sufficiency",d:"window of opportunity"},a:"a"},
+{n:3,q:"Which situation best reflects a social force rather than an economic force?",opts:{a:"Falling consumer income changes buying behavior",b:"Interest rates rise and borrowing becomes costly",c:"More consumers prioritize health and wellness",d:"A recession increases demand for discount stores"},a:"c"},
+{n:4,q:"A founder realizes a compliance service is needed because new regulations made reporting harder. This is mainly an opportunity from:",opts:{a:"technological advances",b:"political/regulatory change",c:"strong ties",d:"economic decline"},a:"b"},
+{n:5,q:"Which statement about a target market is most accurate?",opts:{a:"It should be as broad as possible from day one.",b:"It should be large enough to support the business but focused enough to avoid attracting giants too quickly.",c:"It should always be smaller than the full industry by exactly half.",d:"It matters less than the industry itself."},a:"b"},
+{n:6,q:"What is the main value of comparing the performance of similar businesses?",opts:{a:"It eliminates the need for customer interviews.",b:"It gives a realistic benchmark for likely performance.",c:"It proves a startup will succeed.",d:"It replaces financial feasibility entirely."},a:"b"},
+{n:7,q:"Which belongs to product/service demand rather than desirability?",opts:{a:"Checking if the idea makes sense",b:"Seeing whether customers get excited by the concept",c:"Using interviews and research to determine if people will buy",d:"Looking for fatal flaws in the concept"},a:"c"},
+{n:8,q:"A founder notices students struggle to organize study groups and builds an app to solve it. This is best classified as:",opts:{a:"finding a market gap",b:"solving a problem",c:"industry attractiveness",d:"resource sufficiency"},a:"b"},
+{n:9,q:"Which statement about strong ties is correct?",opts:{a:"They are casual contacts with infrequent interaction.",b:"They are usually more useful than weak ties for new information.",c:"They are close relationships with frequent interaction.",d:"They are a form of economic force."},a:"c"},
+{n:10,q:"The stage of creativity in which a person steps back and lets ideas develop below the surface is:",opts:{a:"evaluation",b:"incubation",c:"implementation",d:"illumination"},a:"b"},
+{n:11,q:"Which most directly belongs to financial feasibility?",opts:{a:"management prowess",b:"resource sufficiency",c:"total startup cash needed",d:"entrepreneurial alertness"},a:"c"},
+{n:12,q:"Which is the best example of execution intelligence?",opts:{a:"Feeling excited about owning a company",b:"Spotting a trend before others",c:"Turning plans, people, and resources into a functioning venture",d:"Knowing many weak ties"},a:"c"}
+],
+tfs:[
+{n:13,q:"Entrepreneurs are usually described as moderate risk takers.",a:"true"},
+{n:14,q:"An opportunity and an idea mean exactly the same thing.",a:"false"},
+{n:15,q:"A window of opportunity stays open indefinitely if the product is strong enough.",a:"false"},
+{n:16,q:"Observing trends is one of the three major ways to identify opportunities.",a:"true"},
+{n:17,q:"Technological advances can create entirely new industries.",a:"true"},
+{n:18,q:"Strong ties are casual acquaintances with infrequent interaction.",a:"false"},
+{n:19,q:"Organizational feasibility includes management prowess and resource sufficiency.",a:"true"},
+{n:20,q:"First Screen is used as an initial feasibility tool.",a:"true"}
+],
+matching:[{n:21,term:"Tenacity despite failure",a:"a"},{n:22,term:"Window of opportunity",a:"b"},{n:23,term:"Target market",a:"c"},{n:24,term:"Creativity",a:"d"},{n:25,term:"Product/service desirability",a:"e"}],
+shorts:[
+["26. Define opportunity and explain how it differs from an idea.","An opportunity is a favorable set of circumstances creating a need for a new product, service, or business. An idea is only a thought or notion and may or may not become an opportunity."],
+["27. Explain how political/regulatory changes can create opportunities.","New laws, rules, or policy changes can create fresh needs in the market, such as services that help firms comply or adapt."],
+["28. Why is target market attractiveness important?","A target market must be large enough to support the venture yet focused enough that big competitors may ignore it at first."],
+["29. What is the difference between desirability and demand?","Desirability asks whether the concept makes sense and appeals to customers. Demand asks whether customers actually want it enough to buy."]
+],
+cases:[["30. Case","A startup wants to serve vegan athletes with meal kits. Large food chains ignore that niche, but the founders have not tested demand yet."],["31. Case","A founder spots a rise in remote work and creates a virtual team-building service for distributed companies."]],
+caseAnswers:[["30. Model answer","This reflects a gap in the marketplace because a niche is underserved. The missing piece is product/service demand assessment because the founders have not tested whether customers will actually buy."],["31. Model answer","This reflects observing social and possibly technological trends, then turning them into an opportunity."]],
+essays:[["32. Essay","Discuss why entrepreneurial success requires more than passion."],["33. Essay","Explain how trends, problems, and market gaps work together as sources of opportunity."]],
+essayAnswers:[["32. Essay guide","Strong answers include passion, product/customer focus, tenacity despite failure, and execution intelligence, while also explaining why feasibility still matters."],["33. Essay guide","Good answers show that opportunities can come from broad market changes, everyday frustrations, or overlooked niche needs."]]
+},
+{
+id:"exam3",title:"Exam 3 \u2022 Feasibility Drill",subtitle:"Heavy focus on Chapter 3 with links to 1 and 2",descSet:"alt2",
+mcqs:[
+{n:1,q:"Which part of feasibility analysis asks whether consumers are likely to get excited about a concept?",opts:{a:"financial feasibility",b:"product/service desirability",c:"industry attractiveness",d:"resource sufficiency"},a:"b"},
+{n:2,q:"Which method is most directly recommended for learning whether people truly want a proposed product?",opts:{a:"Guessing based on the founder\u2019s experience",b:"Talking face-to-face with potential customers",c:"Waiting until after launch",d:"Using only surveys with strangers"},a:"b"},
+{n:3,q:"Which statement about surveys is most accurate?",opts:{a:"They are best used as the only first source of information.",b:"They should replace customer interviews whenever possible.",c:"They are often useful for validating what earlier interviews suggested.",d:"They belong only to financial feasibility."},a:"c"},
+{n:4,q:"A founder has clear customer need and good feedback but lacks suppliers, space, and staff. Which area is weakest?",opts:{a:"organizational feasibility",b:"product/service demand",c:"target market attractiveness",d:"window of opportunity"},a:"a"},
+{n:5,q:"Which best describes resource sufficiency?",opts:{a:"Whether the idea fits current fashion trends",b:"Whether the venture has the key nonfinancial resources needed for launch",c:"Whether customers will be excited by the product",d:"Whether the founder has enough personal motivation"},a:"b"},
+{n:6,q:"Which most clearly belongs to overall financial attractiveness?",opts:{a:"The ability to forecast income and expenses with some certainty",b:"Whether weak ties suggested the idea",c:"Whether the market is aging",d:"Whether brainstorming produced many options"},a:"a"},
+{n:7,q:"Which part of feasibility analysis studies the appeal of the industry and target market?",opts:{a:"product/service feasibility",b:"organizational feasibility",c:"industry/target market feasibility",d:"creative feasibility"},a:"c"},
+{n:8,q:"Which would most likely make an industry attractive?",opts:{a:"It is shrinking and dominated by a few huge players.",b:"It is growing and offers room for entrants.",c:"It depends entirely on one volatile raw material.",d:"Customers are rapidly abandoning the category."},a:"b"},
+{n:9,q:"A one-page explanation of the proposed idea shown to others for feedback is called:",opts:{a:"a concept statement",b:"a First Screen",c:"a market gap",d:"a startup forecast"},a:"a"},
+{n:10,q:"Which is most directly an example of financial feasibility work?",opts:{a:"Estimating startup cash needs",b:"Identifying social forces",c:"Ordering the stages of creativity",d:"Comparing strong and weak ties"},a:"a"},
+{n:11,q:"Which concept is most closely related to spotting an opportunity without deliberately searching?",opts:{a:"management prowess",b:"entrepreneurial alertness",c:"resource sufficiency",d:"recurring revenue"},a:"b"},
+{n:12,q:"Why do entrepreneurs do feasibility analysis early?",opts:{a:"To avoid ever changing the concept",b:"To screen weak ideas before too many resources are committed",c:"To replace the business plan forever",d:"To guarantee investor funding"},a:"b"}
+],
+tfs:[
+{n:13,q:"Product/service feasibility includes desirability and demand.",a:"true"},
+{n:14,q:"Resource sufficiency mainly concerns nonfinancial resources.",a:"true"},
+{n:15,q:"Financial feasibility requires a complete multi-year audited model before any decision.",a:"false"},
+{n:16,q:"A concept statement helps collect early feedback on an idea.",a:"true"},
+{n:17,q:"Target market attractiveness is part of industry/target market feasibility.",a:"true"},
+{n:18,q:"If a founder lacks key suppliers and partners, organizational feasibility may be weak.",a:"true"},
+{n:19,q:"A good idea is automatically financially attractive.",a:"false"},
+{n:20,q:"First Screen is an initial pass used to judge feasibility.",a:"true"}
+],
+matching:[{n:21,term:"Target market",a:"a"},{n:22,term:"Execution intelligence",a:"b"},{n:23,term:"Concept statement",a:"c"},{n:24,term:"Incubation",a:"d"},{n:25,term:"Social force",a:"e"}],
+shorts:[
+["26. What is resource sufficiency?","Resource sufficiency is an assessment of whether the venture has the key nonfinancial resources needed to launch, such as people, space, suppliers, IP protection, or partnerships."],
+["27. Why is face-to-face customer contact so important?","It is one of the strongest ways to learn whether a product solves a real problem and whether people care enough to buy it."],
+["28. Explain overall financial attractiveness.","Overall financial attractiveness looks at whether the venture shows promising financial signs such as growth potential, recurring revenue, and some predictability in income and expenses."],
+["29. What is First Screen?","First Screen is an initial feasibility analysis template used to judge whether an idea is worth pursuing further."]
+],
+cases:[["30. Case","A founder has strong demand signals and a growing market but no operating team, no manufacturing access, and no supplier network."],["31. Case","A student wants to open a laundry pickup service and uses interviews, Google Trends, and observation of competitors to assess demand."]],
+caseAnswers:[["30. Model answer","The weakest area is organizational feasibility, especially resource sufficiency and possibly management prowess."],["31. Model answer","The student is using multiple demand-assessment tools: face-to-face learning, online tools, and research/observation."]],
+essays:[["32. Essay","Explain the four parts of feasibility analysis and why each matters."],["33. Essay","Discuss how Chapter 2 helps improve feasibility analysis in Chapter 3."]],
+essayAnswers:[["32. Essay guide","Strong answers explain product/service, industry/target market, organizational, and financial feasibility, with at least one reason each matters."],["33. Essay guide","Good answers show that opportunity recognition in Chapter 2 supplies the raw ideas that must then be tested systematically in Chapter 3."]]
+},
+{
+id:"exam4",title:"Exam 4 \u2022 Final Review Mix",subtitle:"Balanced exam with cross-chapter cases",descSet:"alt3",
+mcqs:[
+{n:1,q:"Which is one of the three main reasons people become entrepreneurs?",opts:{a:"to avoid responsibility",b:"to pursue their own ideas",c:"to eliminate risk",d:"to avoid customers"},a:"b"},
+{n:2,q:"Which best describes an entrepreneurial firm?",opts:{a:"wait-and-see, highly cautious, and slow to innovate",b:"proactive, innovative, and willing to act on opportunities",c:"focused only on stable, mature markets",d:"unwilling to experiment"},a:"b"},
+{n:3,q:"Which is the best definition of an opportunity?",opts:{a:"any thought about starting a business",b:"a favorable set of circumstances creating a need for a new product, service, or business",c:"a marketing slogan for a startup",d:"an investor pitch deck"},a:"b"},
+{n:4,q:"Which is NOT one of the three major ways to identify opportunities?",opts:{a:"observing trends",b:"solving a problem",c:"finding gaps in the marketplace",d:"avoiding customer feedback"},a:"d"},
+{n:5,q:"An increase in demand for products that help people live healthier is best categorized as:",opts:{a:"a social force",b:"resource sufficiency",c:"a concept statement",d:"financial feasibility"},a:"a"},
+{n:6,q:"Which relationship type is most likely to expose an entrepreneur to new information?",opts:{a:"strong ties only",b:"weak ties",c:"recurring revenue",d:"industry concentration"},a:"b"},
+{n:7,q:"Which stage of the creative process is the \u201caha\u201d moment?",opts:{a:"implementation",b:"evaluation",c:"illumination",d:"preparation"},a:"c"},
+{n:8,q:"Which is most clearly part of organizational feasibility?",opts:{a:"management prowess",b:"industry growth rate",c:"window of opportunity",d:"social force"},a:"a"},
+{n:9,q:"Which is a good sign of overall financial attractiveness?",opts:{a:"no idea how revenue will be earned",b:"some ability to forecast revenue and expenses",c:"no recurring customers possible",d:"high dependence on one unstable supplier"},a:"b"},
+{n:10,q:"Which statement about First Screen is most accurate?",opts:{a:"It is a customer interview script.",b:"It is an initial template for judging whether a venture idea is feasible.",c:"It is a branding system.",d:"It is the same as a full business plan."},a:"b"},
+{n:11,q:"Which best describes strong ties?",opts:{a:"casual acquaintances with infrequent interaction",b:"close relationships with frequent interaction",c:"relationships that matter only online",d:"people who always supply money"},a:"b"},
+{n:12,q:"Which is the best example of a market gap?",opts:{a:"serving everyone with a generic product",b:"selling the same thing as the dominant brand",c:"serving a small overlooked niche with unmet needs",d:"entering a market after it becomes fully crowded"},a:"c"}
+],
+tfs:[
+{n:13,q:"Entrepreneurship can be understood as turning an idea into a business.",a:"true"},
+{n:14,q:"Intrapreneurship takes place inside an existing organization.",a:"true"},
+{n:15,q:"Entrepreneurs are described as reckless gamblers in the chapter.",a:"false"},
+{n:16,q:"Weak ties often provide access to different perspectives.",a:"true"},
+{n:17,q:"A concept statement is used to gather early feedback.",a:"true"},
+{n:18,q:"Industry attractiveness is part of financial feasibility.",a:"false"},
+{n:19,q:"Resource sufficiency is part of organizational feasibility.",a:"true"},
+{n:20,q:"A target market can be attractive even if it is too small to interest big competitors right away.",a:"true"}
+],
+matching:[{n:21,term:"Financial feasibility",a:"a"},{n:22,term:"Opportunity",a:"b"},{n:23,term:"Finding gaps in the marketplace",a:"c"},{n:24,term:"Entrepreneurial firm",a:"d"},{n:25,term:"Surveys used after interviews",a:"e"}],
+shorts:[
+["26. Define intrapreneurship.","Intrapreneurship is entrepreneurship practiced inside an existing organization, where employees act entrepreneurially to build new products, services, or processes."],
+["27. Explain weak ties vs strong ties.","Strong ties are close relationships with frequent interaction. Weak ties are looser, casual connections that often expose entrepreneurs to new information."],
+["28. Why does timing matter in opportunity recognition?","The window of opportunity can close as markets mature, competitors grow stronger, and customer loyalty forms."],
+["29. What are the four parts of feasibility analysis?","Product/service feasibility, industry/target market feasibility, organizational feasibility, and financial feasibility."]
+],
+cases:[["30. Case","A founder notices left-handed musicians struggle to find instruments and launches a niche product line before major brands notice the segment."],["31. Case","A student has a cool app idea but has not checked whether people need it, whether the market is attractive, or whether the team can build it."]],
+caseAnswers:[["30. Model answer","This is a market gap opportunity. The founder benefits from entering while the window of opportunity is still open."],["31. Model answer","The student has an idea, not yet a proven opportunity, and needs feasibility analysis across product, market, organization, and finances."]],
+essays:[["32. Essay","Explain why Chapters 1\u20133 can be thought of as motivation, recognition, and testing."],["33. Essay","Discuss how customer focus and feasibility analysis complement each other."]],
+essayAnswers:[["32. Essay guide","Chapter 1 gives motives and entrepreneurial traits, Chapter 2 explains recognition of opportunities, and Chapter 3 tests whether those opportunities are viable."],["33. Essay guide","Customer focus helps generate ideas that matter; feasibility analysis tests whether those ideas are realistic and sustainable."]]
+},
+
+/* ========== NEW EXAM 5: CHAPTER 1 DEEP DIVE ========== */
+{
+id:"exam5",title:"Exam 5 \u2022 Ch.1 Deep Dive",subtitle:"The Entrepreneurial Mindset \u2014 definitions, traits, myths, and process",descSet:"ch1",
+mcqs:[
+{n:1,q:"According to Stevenson and Jarillo, entrepreneurship is best defined as:",opts:{a:"the art of making money quickly",b:"the process by which individuals pursue opportunities without regard to resources they currently control",c:"starting any small business for profit",d:"managing an existing company more efficiently"},a:"b"},
+{n:2,q:"Which best describes corporate entrepreneurship?",opts:{a:"Starting a business in a corporation\u2019s building",b:"The conceptualization of entrepreneurship at the firm level",c:"A corporation buying a small startup",d:"A manager who avoids innovation"},a:"b"},
+{n:3,q:"Which is NOT one of the three primary reasons people become entrepreneurs?",opts:{a:"Desire to be their own boss",b:"Desire to pursue their own ideas",c:"Desire to avoid all work responsibilities",d:"Financial rewards"},a:"c"},
+{n:4,q:"Which characteristic is described as the number one trait shared by successful entrepreneurs?",opts:{a:"Execution intelligence",b:"Tenacity despite failure",c:"Passion for the business",d:"Prior industry experience"},a:"c"},
+{n:5,q:"The ability to fashion a solid business idea into a viable business is called:",opts:{a:"entrepreneurial alertness",b:"execution intelligence",c:"product/customer focus",d:"social networking"},a:"b"},
+{n:6,q:"According to the textbook, most entrepreneurs are best described as:",opts:{a:"reckless gamblers",b:"completely risk-averse",c:"moderate risk takers",d:"motivated primarily by money"},a:"c"},
+{n:7,q:"Which statement about the myth \u2018entrepreneurs are born, not made\u2019 is most accurate?",opts:{a:"It is true \u2014 entrepreneurship is genetic.",b:"The consensus is that no one is born to be an entrepreneur; everyone has the potential.",c:"Only people with business degrees can be entrepreneurs.",d:"Age determines entrepreneurial ability."},a:"b"},
+{n:8,q:"Entrepreneurial intensity refers to:",opts:{a:"How hard an entrepreneur works each day",b:"A firm\u2019s position on a continuum from conservative to highly entrepreneurial",c:"The amount of money invested in a startup",d:"How fast a company grows"},a:"b"},
+{n:9,q:"In terms of economic impact, small innovative firms are:",opts:{a:"less productive in patents per employee than large firms",b:"rarely responsible for creating new jobs",c:"16 times more productive than larger firms in patents per employee",d:"irrelevant to the economy"},a:"c"},
+{n:10,q:"The correct order of the four steps of the entrepreneurial process is:",opts:{a:"Manage \u2192 Decide \u2192 Develop \u2192 Move",b:"Decide to become an entrepreneur \u2192 Develop successful business ideas \u2192 Move from idea to firm \u2192 Manage and grow",c:"Find money \u2192 Build product \u2192 Sell \u2192 Exit",d:"Research \u2192 Patent \u2192 Manufacture \u2192 Distribute"},a:"b"},
+{n:11,q:"What do investors most often cite as their most important criterion in making investment decisions?",opts:{a:"The entrepreneur\u2019s age",b:"The strength of the entrepreneur",c:"The size of the market only",d:"The amount of personal savings invested"},a:"b"},
+{n:12,q:"An entrepreneur\u2019s keen focus on products and customers typically stems from the fact that most entrepreneurs are, at heart:",opts:{a:"financiers",b:"craftspeople",c:"politicians",d:"managers"},a:"b"}
+],
+tfs:[
+{n:13,q:"Entrepreneurship is defined as the process of pursuing opportunities without regard to resources currently controlled.",a:"true"},
+{n:14,q:"Entrepreneurial firms are described as proactive, innovative, and risk-taking.",a:"true"},
+{n:15,q:"Conservative firms tend to be risk-averse and take a \u2018wait and see\u2019 posture.",a:"true"},
+{n:16,q:"Entrepreneurs are born, not made \u2014 genetics determines entrepreneurial success.",a:"false"},
+{n:17,q:"Most entrepreneurs are primarily motivated by money.",a:"false"},
+{n:18,q:"Entrepreneurial activity is fairly evenly spread across age ranges.",a:"true"},
+{n:19,q:"Small businesses created two million of roughly three million private sector jobs in 2014.",a:"true"},
+{n:20,q:"Passion for the business is considered the number one characteristic of successful entrepreneurs.",a:"true"}
+],
+matching:[{n:21,term:"Entrepreneurship",a:"a"},{n:22,term:"Execution intelligence",a:"b"},{n:23,term:"Passion for the business",a:"c"},{n:24,term:"Corporate entrepreneurship",a:"d"},{n:25,term:"Tenacity despite failure",a:"e"}],
+shorts:[
+["26. List and explain the three primary reasons people become entrepreneurs.","Desire to be their own boss (independence and freedom), desire to pursue their own ideas (acting on personal vision), and financial rewards (economic motivation and wealth building)."],
+["27. Explain why the myth \u2018entrepreneurs are gamblers\u2019 is false.","Most entrepreneurs are moderate risk takers. Their jobs may face more uncertainty and they set challenging goals, but they are not reckless. They take calculated risks."],
+["28. What is execution intelligence and why does it matter?","Execution intelligence is the ability to fashion a solid business idea into a viable business. It matters because having a great idea is not enough \u2014 the entrepreneur must be able to actually build and run the business."],
+["29. How do entrepreneurial firms differ from conservative firms?","Entrepreneurial firms are proactive, innovative, and risk-taking. Conservative firms take a more \u2018wait and see\u2019 posture, are less innovative, and tend to be risk-averse."]
+],
+cases:[["30. Case","A passionate inventor creates dozens of prototypes but never launches any product, always saying he needs more time to perfect each one."],["31. Case","A 62-year-old retiree with 30 years of industry experience starts a consulting firm using her professional network and savings."]],
+caseAnswers:[["30. Model answer","This highlights a lack of execution intelligence. Passion is present but the ability to turn ideas into a functioning venture is missing."],["31. Model answer","This challenges the myth that entrepreneurs should be young. Senior entrepreneurs bring experience, financial resources, reputation, and industry contacts."]],
+essays:[["32. Essay","Discuss why passion alone is not enough for entrepreneurial success, using all four characteristics from the chapter."],["33. Essay","Explain how the five common myths about entrepreneurship can mislead aspiring entrepreneurs."]],
+essayAnswers:[["32. Essay guide","Strong answers discuss passion as the starting point, then explain why product/customer focus, tenacity despite failure, and execution intelligence are all necessary complements."],["33. Essay guide","Good answers address each myth (born not made, gamblers, motivated by money, young and energetic, love the spotlight) and explain why each is incorrect using evidence from the chapter."]]
+},
+
+/* ========== NEW EXAM 6: CHAPTER 2 DEEP DIVE ========== */
+{
+id:"exam6",title:"Exam 6 \u2022 Ch.2 Deep Dive",subtitle:"Opportunity recognition, trends, creativity, and social networks",descSet:"ch2",
+mcqs:[
+{n:1,q:"An opportunity is best defined as:",opts:{a:"any creative thought about a business",b:"a favorable set of circumstances that creates a need for a new product, service, or business",c:"a list of problems in society",d:"a request from a customer"},a:"b"},
+{n:2,q:"Which is NOT one of the three general approaches to identifying opportunities?",opts:{a:"Observing trends",b:"Solving a problem",c:"Finding gaps in the marketplace",d:"Copying an existing successful business exactly"},a:"d"},
+{n:3,q:"A weak economy that favors startups helping consumers save money is an example of:",opts:{a:"a social force",b:"an economic force",c:"a technological advance",d:"a political change"},a:"b"},
+{n:4,q:"An increasing focus on health and wellness in society is an example of:",opts:{a:"a technological advance",b:"a political change",c:"a social force",d:"an economic force"},a:"c"},
+{n:5,q:"Which entire industry was created primarily as a result of technological advances?",opts:{a:"Traditional farming",b:"Biotechnology",c:"Traditional banking",d:"Physical retail stores"},a:"b"},
+{n:6,q:"Opportunities arising from the passage of the Affordable Care Act are best classified under:",opts:{a:"economic forces",b:"social forces",c:"political and regulatory changes",d:"technological advances"},a:"c"},
+{n:7,q:"A gap in the marketplace is best described as:",opts:{a:"a market with too many competitors",b:"a product or service needed by a specific group but not large enough for mainstream interest",c:"any emerging technology",d:"a decline in consumer spending"},a:"b"},
+{n:8,q:"Entrepreneurial alertness is formally defined as:",opts:{a:"the ability to work long hours",b:"the ability to notice things without engaging in deliberate search",c:"knowing how to write a business plan",d:"being available early in the morning"},a:"b"},
+{n:9,q:"Which correctly describes weak-tie relationships?",opts:{a:"Close relationships with frequent interaction",b:"Characterized by infrequent interaction and formed between casual acquaintances",c:"Relationships only between family members",d:"Relationships that never produce useful ideas"},a:"b"},
+{n:10,q:"The correct order of the five stages of the creative process is:",opts:{a:"Preparation \u2192 Incubation \u2192 Illumination \u2192 Evaluation \u2192 Implementation",b:"Incubation \u2192 Preparation \u2192 Evaluation \u2192 Illumination \u2192 Implementation",c:"Illumination \u2192 Preparation \u2192 Incubation \u2192 Evaluation \u2192 Implementation",d:"Preparation \u2192 Evaluation \u2192 Incubation \u2192 Illumination \u2192 Implementation"},a:"a"},
+{n:11,q:"Which rule applies during a brainstorming session?",opts:{a:"Criticism is encouraged to filter bad ideas",b:"No criticism is allowed; freewheeling is encouraged",c:"Only the leader speaks",d:"Sessions should last at least 4 hours"},a:"b"},
+{n:12,q:"Focus groups work best as:",opts:{a:"a replacement for all other research",b:"a follow-up to brainstorming when further refinement is needed",c:"the first step before any idea generation",d:"a legal requirement for all startups"},a:"b"}
+],
+tfs:[
+{n:13,q:"An opportunity must be more than just a creative thought; it must create a real need.",a:"true"},
+{n:14,q:"Economic forces have no effect on entrepreneurial opportunities.",a:"false"},
+{n:15,q:"Technological advances can create entirely new industries.",a:"true"},
+{n:16,q:"Strong-tie relationships are more likely than weak-tie relationships to generate new business ideas.",a:"false"},
+{n:17,q:"Creativity is defined as the process of generating a novel or useful idea.",a:"true"},
+{n:18,q:"Prior industry experience never helps in recognizing opportunities.",a:"false"},
+{n:19,q:"Brainstorming sessions should encourage criticism to quickly filter ideas.",a:"false"},
+{n:20,q:"Research suggests that 40\u201350% of people who start a business got their idea through a social contact.",a:"true"}
+],
+matching:[{n:21,term:"Opportunity",a:"a"},{n:22,term:"Entrepreneurial alertness",a:"b"},{n:23,term:"Weak ties",a:"c"},{n:24,term:"Creativity",a:"d"},{n:25,term:"Strong ties",a:"e"}],
+shorts:[
+["26. Explain the four types of trends that create opportunities.","Economic forces affect buying power; social forces affect behavior and priorities (aging, health awareness); technological advances create new products and industries; political/regulatory changes create compliance and adaptation needs."],
+["27. How does finding a gap in the marketplace differ from solving a problem?","Solving a problem means noticing an everyday frustration and creating a solution. Finding a gap means discovering a specific group whose needs are not served by mainstream products or services."],
+["28. Why do weak ties often provide better ideas than strong ties?","Weak ties connect people to different circles and perspectives. Strong ties tend to be between like-minded people who reinforce existing ideas rather than sparking new ones."],
+["29. List the five stages of the creative process in order.","Preparation, Incubation, Illumination, Evaluation, and Implementation."]
+],
+cases:[["30. Case","A company starts making smartphone accessories like cases and chargers \u2014 products that would not exist without smartphones."],["31. Case","A woman notices there are no guitars made specifically for females and starts a company to fill that gap with feminine designs."]],
+caseAnswers:[["30. Model answer","This shows how technological advances create business opportunities. Once a technology exists, products emerge to advance it \u2014 secondary opportunity creation."],["31. Model answer","This is finding a gap in the marketplace. The product is needed by a specific group but doesn\u2019t represent a large enough market for mainstream manufacturers."]],
+essays:[["32. Essay","Explain how the four types of environmental trends interact to create opportunities."],["33. Essay","Compare and contrast the three approaches to identifying opportunities with examples."]],
+essayAnswers:[["32. Essay guide","Strong answers discuss economic, social, technological, and political/regulatory forces with examples and explain how multiple forces can converge to create stronger opportunities."],["33. Essay guide","Good answers compare observing trends, solving problems, and finding gaps with examples and explain when one approach might be more useful than another."]]
+},
+
+/* ========== NEW EXAM 7: CHAPTER 3 DEEP DIVE ========== */
+{
+id:"exam7",title:"Exam 7 \u2022 Ch.3 Deep Dive",subtitle:"Feasibility analysis mastery \u2014 all four components in detail",descSet:"ch3",
+mcqs:[
+{n:1,q:"Feasibility analysis is best described as:",opts:{a:"a complete business plan",b:"the process of determining whether a business idea is viable",c:"a marketing strategy",d:"a financial audit of an existing business"},a:"b"},
+{n:2,q:"When should a feasibility analysis be conducted?",opts:{a:"After the business has been running for two years",b:"Early in thinking through the prospects for a new business",c:"Only after securing all funding",d:"Only after hiring all employees"},a:"b"},
+{n:3,q:"A properly conducted feasibility analysis includes how many separate components?",opts:{a:"Two",b:"Three",c:"Four",d:"Six"},a:"c"},
+{n:4,q:"Product/service desirability involves asking all of the following EXCEPT:",opts:{a:"Does the idea make sense?",b:"Does it take advantage of a trend, solve a problem, or fill a gap?",c:"What are the exact five-year revenue projections?",d:"Are there any fatal flaws in the basic concept?"},a:"c"},
+{n:5,q:"A concept statement is:",opts:{a:"a full business plan",b:"a one-page description of a product or service idea used to gather feedback",c:"a legal patent application",d:"an investor pitch deck"},a:"b"},
+{n:6,q:"Which is the first step in assessing product/service demand?",opts:{a:"Buying Google AdWords",b:"Talking face-to-face with potential customers",c:"Conducting library research",d:"Administering surveys online"},a:"b"},
+{n:7,q:"According to the textbook, surveys are most effective for:",opts:{a:"collecting initial data about a brand new idea",b:"validating what you have learned from face-to-face interviews",c:"replacing all customer conversations",d:"calculating startup costs"},a:"b"},
+{n:8,q:"Which is NOT a characteristic of an attractive industry?",opts:{a:"Young rather than old",b:"Growing rather than shrinking",c:"Crowded with many established competitors",d:"High operating margins"},a:"c"},
+{n:9,q:"Management prowess in organizational feasibility focuses primarily on:",opts:{a:"financial statements and budgets",b:"the passion and market understanding of the founding team",c:"the number of patents filed",d:"the size of the office space"},a:"b"},
+{n:10,q:"Resource sufficiency deals with:",opts:{a:"financial resources only",b:"the 6 to 12 most critical nonfinancial resources needed to move forward",c:"marketing budget allocation",d:"the entrepreneur\u2019s personal savings"},a:"b"},
+{n:11,q:"Which is a financial factor associated with promising business opportunities?",opts:{a:"Low or unpredictable revenue",b:"High percentage of recurring revenue",c:"No ability to forecast income",d:"Dependence on external grants forever"},a:"b"},
+{n:12,q:"First Screen is:",opts:{a:"a customer interview technique",b:"a template for completing a feasibility analysis as an initial pass",c:"a social media marketing strategy",d:"a financial audit checklist"},a:"b"}
+],
+tfs:[
+{n:13,q:"Feasibility analysis should be done before a lot of resources are spent on an idea.",a:"true"},
+{n:14,q:"Product/service feasibility has two components: desirability and demand.",a:"true"},
+{n:15,q:"Industry/target market feasibility only looks at the industry, not the target market.",a:"false"},
+{n:16,q:"Organizational feasibility focuses on nonfinancial resources.",a:"true"},
+{n:17,q:"Financial feasibility requires a complete, audited financial model before any decision.",a:"false"},
+{n:18,q:"An actual budget listing anticipated capital purchases and operating expenses should be prepared.",a:"true"},
+{n:19,q:"Gumshoe research means using sophisticated computer algorithms.",a:"false"},
+{n:20,q:"Google Trends can help assess whether consumer interest in a topic is growing or declining.",a:"true"}
+],
+matching:[{n:21,term:"Product/service feasibility",a:"a"},{n:22,term:"Concept statement",a:"b"},{n:23,term:"Target market",a:"c"},{n:24,term:"Organizational feasibility",a:"d"},{n:25,term:"Overall financial attractiveness",a:"e"}],
+shorts:[
+["26. List and explain the three steps for assessing product/service demand.","Step 1: Talking face-to-face with potential customers to gauge reaction. Step 2: Using online tools like surveys, Google Trends, and landing pages. Step 3: Library, Internet, and gumshoe research to dig deeper into market data."],
+["27. What makes an industry attractive for a new venture?","Attractive industries are young, early in life cycle, fragmented, growing, selling \u2018must have\u2019 products, not crowded, with high operating margins, and not dependent on one volatile raw material."],
+["28. List examples of nonfinancial resources needed for resource sufficiency.","Affordable office/lab/manufacturing space, availability of contract manufacturers, key management and support employees, ability to obtain intellectual property protection, ability to form favorable partnerships."],
+["29. Explain what gumshoe research is and why it matters.","Gumshoe research involves scrounging around for information like a detective \u2014 asking people, volunteering, visiting stores, taking experts to lunch. It gives firsthand, practical insight into likely demand."]
+],
+cases:[["30. Case","An entrepreneur uses Google Trends to check interest in plant-based food, buys AdWords to test a landing page, and counts email signups."],["31. Case","A team has a great concept, strong demand, and a growing industry, but no office space, no manufacturing partner, and no IP protection."]],
+caseAnswers:[["30. Model answer","This shows proper use of Step 2 (online tools) for assessing product/service demand: Google Trends for trajectory, AdWords with landing pages for measuring actual interest through email signups."],["31. Model answer","The weakness is organizational feasibility, specifically resource sufficiency. Critical nonfinancial resources are missing, making it impractical to proceed without addressing these gaps."]],
+essays:[["32. Essay","Explain why each of the four components of feasibility analysis is necessary \u2014 what would be missed if any single component were skipped?"],["33. Essay","Discuss the progression from desirability \u2192 demand \u2192 industry \u2192 organizational \u2192 financial feasibility. Why is this order logical?"]],
+essayAnswers:[["32. Essay guide","Strong answers explain what product/service, industry/target market, organizational, and financial feasibility each contribute, and what risk arises if any is omitted."],["33. Essay guide","Good answers explain: first check if the concept excites people, then whether they\u2019d buy it, then if the market supports it, then if you can build it, then if the numbers work."]]
+}
+];
+
+/* ==================== RENDERING ENGINE ==================== */
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=exams.map((e,i)=>
+    `<button class="tab-btn${i===0?' active':''}" onclick="showExam('${e.id}',this)">${e.title}</button>`
+  ).join('');
+}
+function descHTML(k){return D[k].map(([l,v])=>`<div><strong>${l}.</strong> ${v}</div>`).join('');}
+
+function examMarkup(e){
+  return `
+  <section class="exam-panel" id="${e.id}">
+    <div class="card"><h2>${e.title}</h2><div class="sub" style="color:var(--muted);font-size:.9rem">${e.subtitle}</div></div>
+
+    <section class="card" id="${e.id}-partA">
+      <h2 class="section-sep">Part A: Multiple Choice <span class="pill">${e.mcqs.length} pts</span></h2>
+      <div id="${e.id}-mcq"></div>
+      <div class="controls"><button class="action" onclick="grade('mcq','${e.id}')">Grade Part A</button><button class="action secondary" onclick="reset('${e.id}','partA')">Reset</button></div>
+      <div id="${e.id}-mcq-score" class="score">Score will appear here.</div>
+      <div id="${e.id}-mcq-fb" class="feedback"></div>
+    </section>
+
+    <section class="card" id="${e.id}-partB">
+      <h2 class="section-sep">Part B: True / False <span class="pill">${e.tfs.length} pts</span></h2>
+      <div id="${e.id}-tf"></div>
+      <div class="controls"><button class="action" onclick="grade('tf','${e.id}')">Grade Part B</button><button class="action secondary" onclick="reset('${e.id}','partB')">Reset</button></div>
+      <div id="${e.id}-tf-score" class="score">Score will appear here.</div>
+      <div id="${e.id}-tf-fb" class="feedback"></div>
+    </section>
+
+    <section class="card" id="${e.id}-partC">
+      <h2 class="section-sep">Part C: Matching <span class="pill">${e.matching.length} pts</span></h2>
+      <div class="mini" style="margin-bottom:8px">Choose the correct letter for each term.</div>
+      <div class="desc-box">${descHTML(e.descSet)}</div>
+      <div id="${e.id}-match"></div>
+      <div class="controls"><button class="action" onclick="grade('match','${e.id}')">Grade Part C</button><button class="action secondary" onclick="reset('${e.id}','partC')">Reset</button></div>
+      <div id="${e.id}-match-score" class="score">Score will appear here.</div>
+      <div id="${e.id}-match-fb" class="feedback"></div>
+    </section>
+
+    <section class="card" id="${e.id}-partD">
+      <h2 class="section-sep">Part D: Short Answer <span class="pill">Unscored</span></h2>
+      <div id="${e.id}-short"></div>
+      <div class="controls"><button class="action" onclick="toggle('${e.id}-short-ans')">Show / Hide Model Answers</button></div>
+      <div id="${e.id}-short-ans" class="answer-box"></div>
+    </section>
+
+    <section class="card" id="${e.id}-partE">
+      <h2 class="section-sep">Part E: Case Analysis <span class="pill">Unscored</span></h2>
+      <div id="${e.id}-case"></div>
+      <div class="controls"><button class="action" onclick="toggle('${e.id}-case-ans')">Show / Hide Model Answers</button></div>
+      <div id="${e.id}-case-ans" class="answer-box"></div>
+    </section>
+
+    <section class="card" id="${e.id}-partF">
+      <h2 class="section-sep">Part F: Essay <span class="pill">Unscored</span></h2>
+      <div id="${e.id}-essay"></div>
+      <div class="controls"><button class="action" onclick="toggle('${e.id}-essay-ans')">Show / Hide Model Answers</button></div>
+      <div id="${e.id}-essay-ans" class="answer-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>Total Auto-Scored</h2>
+      <div class="controls"><button class="action" onclick="gradeAll('${e.id}')">Grade All Scored Parts</button></div>
+      <div id="${e.id}-total" class="score">Your combined score for Parts A\u2013C will appear here.</div>
+    </section>
+  </section>`;
+}
+
+function renderExam(e){
+  const $=id=>document.getElementById(id);
+  $(`${e.id}-mcq`).innerHTML=e.mcqs.map(i=>`<div class="question"><div class="qtitle">${i.n}. ${i.q}</div>${Object.entries(i.opts).map(([k,v])=>`<label class="option"><input type="radio" name="${e.id}-mcq-${i.n}" value="${k}"> <strong>${k})</strong> ${v}</label>`).join('')}</div>`).join('');
+  $(`${e.id}-tf`).innerHTML=e.tfs.map(i=>`<div class="question"><div class="qtitle">${i.n}. ${i.q}</div><label class="option"><input type="radio" name="${e.id}-tf-${i.n}" value="true"> True</label><label class="option"><input type="radio" name="${e.id}-tf-${i.n}" value="false"> False</label></div>`).join('');
+  const letters=D[e.descSet].map(([k])=>k);
+  $(`${e.id}-match`).innerHTML=e.matching.map(i=>`<div class="question"><div class="match-grid"><div class="qtitle">${i.n}. ${i.term}</div><div><select id="${e.id}-m-${i.n}"><option value="">Select</option>${letters.map(l=>`<option value="${l}">${l}</option>`).join('')}</select></div></div></div>`).join('');
+  wrt(`${e.id}-short`,e.shorts);wrt(`${e.id}-case`,e.cases);wrt(`${e.id}-essay`,e.essays);
+  fill(`${e.id}-short-ans`,e.shorts);fill(`${e.id}-case-ans`,e.caseAnswers);fill(`${e.id}-essay-ans`,e.essayAnswers);
+}
+function wrt(id,items){document.getElementById(id).innerHTML=items.map(([t,p])=>`<div class="question"><div class="qtitle">${t}</div><div style="color:var(--muted);font-size:.92rem;margin-bottom:10px">${p}</div><textarea placeholder="Type your answer\u2026"></textarea></div>`).join('');}
+function fill(id,items){document.getElementById(id).innerHTML=items.map(([t,a])=>`<p><strong>${t}</strong><br>${a}</p>`).join('');}
+
+function showExam(id,btn){
+  document.querySelectorAll('.exam-panel').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function clr(eid,part){document.querySelectorAll(`#${eid}-${part} .question`).forEach(q=>q.classList.remove('correct','incorrect'));}
+
+function grade(type,eid){
+  const e=exams.find(x=>x.id===eid);
+  if(type==='mcq'){
+    clr(eid,'partA');let s=0,m=[];
+    e.mcqs.forEach(i=>{const sel=document.querySelector(`input[name="${eid}-mcq-${i.n}"]:checked`);const box=document.querySelector(`input[name="${eid}-mcq-${i.n}"]`).closest('.question');if(sel&&sel.value===i.a){s++;box.classList.add('correct');}else{box.classList.add('incorrect');m.push(i.n);}});
+    document.getElementById(`${eid}-mcq-score`).textContent=`Part A: ${s}/${e.mcqs.length}`;
+    document.getElementById(`${eid}-mcq-fb`).textContent=m.length?`Review: ${m.join(', ')}`:'Perfect score!';
+  }else if(type==='tf'){
+    clr(eid,'partB');let s=0,m=[];
+    e.tfs.forEach(i=>{const sel=document.querySelector(`input[name="${eid}-tf-${i.n}"]:checked`);const box=document.querySelector(`input[name="${eid}-tf-${i.n}"]`).closest('.question');if(sel&&sel.value===i.a){s++;box.classList.add('correct');}else{box.classList.add('incorrect');m.push(i.n);}});
+    document.getElementById(`${eid}-tf-score`).textContent=`Part B: ${s}/${e.tfs.length}`;
+    document.getElementById(`${eid}-tf-fb`).textContent=m.length?`Review: ${m.join(', ')}`:'Perfect score!';
+  }else if(type==='match'){
+    clr(eid,'partC');let s=0,m=[];
+    e.matching.forEach(i=>{const sel=document.getElementById(`${eid}-m-${i.n}`);const q=sel.closest('.question');if(sel.value===i.a){s++;q.classList.add('correct');}else{q.classList.add('incorrect');m.push(`${i.n}\u2192${i.a}`);}});
+    document.getElementById(`${eid}-match-score`).textContent=`Part C: ${s}/${e.matching.length}`;
+    document.getElementById(`${eid}-match-fb`).textContent=m.length?`Missed: ${m.join(', ')}`:'Perfect score!';
+  }
+  updateTotal(eid);
+}
+
+function pts(id){const t=document.getElementById(id).textContent;const m=t.match(/(\d+)\/(\d+)/);return m?{g:+m[1],t:+m[2]}:{g:0,t:0};}
+function updateTotal(eid){
+  const a=pts(`${eid}-mcq-score`),b=pts(`${eid}-tf-score`),c=pts(`${eid}-match-score`);
+  const g=a.g+b.g+c.g,t=a.t+b.t+c.t;
+  document.getElementById(`${eid}-total`).textContent=t?`Total: ${g}/${t}`:'Your combined score for Parts A\u2013C will appear here.';
+}
+function gradeAll(eid){grade('mcq',eid);grade('tf',eid);grade('match',eid);updateTotal(eid);}
+function toggle(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}
+function reset(eid,part){
+  const root=document.getElementById(`${eid}-${part}`);
+  root.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  root.querySelectorAll('select').forEach(s=>s.value='');
+  root.querySelectorAll('textarea').forEach(t=>t.value='');
+  clr(eid,part);
+  const sc=root.querySelector('.score'),fb=root.querySelector('.feedback');
+  if(sc)sc.textContent='Score will appear here.';if(fb)fb.textContent='';
+  updateTotal(eid);
+}
+
+renderTabs();
+document.getElementById('exam-host').innerHTML=exams.map(examMarkup).join('');
+exams.forEach(renderExam);
+document.querySelector('.exam-panel').classList.add('active');
+</script>
+</body>
+</html>
